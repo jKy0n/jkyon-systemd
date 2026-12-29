@@ -1,0 +1,4 @@
+# Nobreak SMS Gamer — conversor USB-serial Prolific PL2303 (067b:23a3)
+# Acesso pro driver do NUT (usuário nut) + nome estável usado no ups.conf
+# SYSTEMD_WANTS sobe o driver quando a porta aparece (par do drop-in ups-sms-device.conf)
+SUBSYSTEM=="tty", ATTRS{idVendor}=="067b", ATTRS{idProduct}=="23a3", GROUP="nut", MODE="0660", SYMLINK+="ups-sms", TAG+="systemd", ENV{SYSTEMD_WANTS}+="nut-driver@sms.service"

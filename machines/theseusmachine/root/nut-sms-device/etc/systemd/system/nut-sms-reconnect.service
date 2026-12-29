@@ -1,0 +1,13 @@
+# O sms_ser não reabre a porta serial: se o PL2303 cai e volta (suspensão, cabo),
+# ele fica preso ao tty antigo ("Short read from UPS" / "Data stale") e o upsmon
+# deixa de ver queda de energia (incidente 2026-12-29).
+# Disparada pela regra udev 62-nut-sms-pl2303.rules quando a porta aparece.
+# try-restart: não faz nada se o driver não está no ar (ex: início do boot).
+# Não usar BindsTo= no device: na troca instantânea da volta da suspensão, a porta
+# reaparece com o driver ainda parando, o start se perde e ele fica desligado.
+[Unit]
+Description=Reinicia o driver do nobreak quando a porta USB-serial reaparece
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/systemctl try-restart nut-driver@sms.service
